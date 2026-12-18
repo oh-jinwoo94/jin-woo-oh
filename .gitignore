@@ -1,0 +1,11 @@
+# Local material, never published
+archive/
+tmp/
+
+# Notes and checks for agents
+AGENTS.md
+AGENTS.local.md
+.private-terms
+
+.DS_Store
+__pycache__/

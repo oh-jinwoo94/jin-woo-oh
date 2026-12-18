@@ -1,0 +1,162 @@
+/* Shared theme for every page. Load order in each page's <head>:
+     1. assets/css/site.css   (prebuilt Tailwind; never hand-edit)
+     2. assets/css/theme.css  (this file)
+     3. an inline <style> block for anything only that page uses
+   The order matters: rules here override Tailwind at equal specificity. */
+
+/* ============ Light editorial theme ============ */
+:root{
+  --paper:#F3F4F1; --paper-2:#FBFBF9; --ink:#15181B; --ink-70:#3E444A;
+  --muted:#585E64; --hair:rgba(21,24,27,0.14);
+  --green:#0E6B52; --green-d:#0A5240; --rust:#B4632E;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"AppleMyungjo","Noto Serif KR",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{ font-family:var(--sans); }
+h1,h2,h3{ font-family:var(--serif); letter-spacing:-0.01em; }
+body{ background:var(--paper); color:var(--ink); }
+::selection{ background:rgba(14,107,82,0.16); }
+
+/* Korean text: sans headings, and break lines between words */
+h1:lang(ko), h2:lang(ko), h3:lang(ko){ font-family:var(--sans); letter-spacing:0; }
+:lang(ko){ word-break:keep-all; overflow-wrap:break-word; }
+
+/* Name in the other script, under the main name */
+.name-ko{ display:block; font-family:var(--sans); font-size:0.42em; font-weight:500; letter-spacing:0; color:var(--muted); margin-top:0.35em; }
+.name-en{ display:block; font-family:var(--serif); font-size:0.42em; font-weight:500; letter-spacing:0; color:var(--muted); margin-top:0.35em; }
+
+/* Subtle dot-grid background */
+.bg-grid{
+  background-image: radial-gradient(rgba(21,24,27,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Card surface */
+.glass{ background:var(--paper-2); border:1px solid var(--hair); }
+.glass-hover{ transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s; }
+.glass-hover:hover{
+  background:#ffffff;
+  border-color:rgba(14,107,82,0.45);
+  box-shadow:0 8px 24px rgba(21,24,27,0.07);
+  transform:translateY(-2px);
+}
+
+/* Sticky nav */
+.nav-glass{
+  background:rgba(243,244,241,0.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--hair);
+}
+
+/* Primary CTA button */
+.btn-primary{ background:var(--green); color:#ffffff; transition:background 0.2s, box-shadow 0.2s; }
+.btn-primary:hover{ background:var(--green-d); box-shadow:0 6px 20px rgba(14,107,82,0.25); }
+
+/* Section label (Hangul doesn't take wide tracking) */
+.section-label{
+  font-family:var(--mono);
+  font-size:0.68rem;
+  font-weight:600;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--green-d);
+}
+.section-label:lang(ko){ font-family:var(--sans); letter-spacing:0.04em; font-size:0.9375rem; font-weight:700; }
+
+/* Hangul renders smaller and lighter than Latin at the same size: step Korean body text up */
+.text-\[15px\]:lang(ko){ font-size:16px; line-height:1.8; }
+.text-xs:lang(ko){ font-size:0.8125rem; line-height:1.65; }
+.text-sm:lang(ko){ font-size:0.9375rem; }
+
+/* EN | 한국어 switch in the nav */
+.lang-switch{ display:inline-flex; align-items:center; gap:2px; padding:2px; border:1px solid var(--hair); border-radius:999px; background:var(--paper-2); font-size:0.75rem; line-height:1; }
+.lang-switch a{ padding:0.35rem 0.65rem; border-radius:999px; color:var(--muted); transition:color 0.15s, background 0.15s; }
+.lang-switch a:hover{ color:var(--ink); }
+.lang-switch a[aria-current="page"]{ background:var(--green); color:#fff; }
+
+.headshot-glow{ box-shadow:0 0 0 1px rgba(14,107,82,0.5), 0 12px 40px rgba(21,24,27,0.10); }
+
+/* Inline link */
+a.ilink{ color:var(--green-d); transition:color 0.15s; }
+a.ilink:hover{ color:var(--green); }
+
+/* CV building blocks (cv.html, ko.html) */
+.cv-section{ border-top:1px solid var(--hair); padding-top:3rem; margin-top:3rem; }
+.exp-item{ border-left:2px solid rgba(14,107,82,0.28); padding-left:1.25rem; }
+.pub-entry{ border-left:2px solid rgba(14,107,82,0.28); padding-left:1rem; transition:border-color 0.2s; }
+.pub-entry:hover{ border-color:var(--green); }
+.self-name{ font-weight:600; color:var(--ink); text-decoration:underline; text-decoration-color:var(--hair); text-underline-offset:3px; }
+.award-item{ border-left:2px solid rgba(180,99,46,0.5); padding-left:1rem; }
+
+/* Publication accent (index.html) */
+.pub-item{ border-left:2px solid rgba(14,107,82,0.3); transition:border-color 0.2s, padding-left 0.2s; }
+.pub-item:hover{ border-color:var(--green); }
+
+/* Homepage and Korean page: entrance animations and career arc */
+/* Entrance animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-0 { animation: fadeUp 0.75s ease both; }
+.anim-1 { animation: fadeUp 0.75s ease 0.10s both; }
+.anim-2 { animation: fadeUp 0.75s ease 0.20s both; }
+.anim-3 { animation: fadeUp 0.75s ease 0.30s both; }
+.anim-4 { animation: fadeUp 0.75s ease 0.45s both; }
+
+/* Career arc flow dot */
+@keyframes flowDot {
+  0%   { left: -8px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: calc(100% + 8px); opacity: 0; }
+}
+.flow-dot {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(14,107,82,0.5);
+  animation: flowDot 2.2s ease-in-out infinite;
+}
+.arc-node-active{ border-color:rgba(14,107,82,0.5); background:rgba(14,107,82,0.05); }
+
+/* Tailwind ships a dark-leaning palette; these map the utilities used in the
+   markup onto the light palette. */
+.text-white{ color:var(--ink); }
+.text-slate-200{ color:var(--ink); }
+.text-slate-300{ color:var(--ink-70); }
+.text-slate-400{ color:var(--muted); }
+.text-slate-500{ color:var(--muted); }
+.text-slate-600{ color:var(--muted); }
+[class*="text-blue"]{ color:var(--green-d); }
+.hover\:text-white:hover, .hover\:text-slate-200:hover{ color:var(--ink); }
+.hover\:text-slate-300:hover{ color:var(--ink-70); }
+.hover\:text-blue-300:hover{ color:var(--green); }
+.decoration-slate-600{ text-decoration-color:var(--hair); }
+[class*="border-white"]{ border-color:var(--hair); }
+[class*="border-blue"]:hover{ border-color:rgba(14,107,82,0.45); }
+[class*="bg-white"]{ background-color:var(--hair); }
+[class*="bg-black"]{ background-color:#EBECE8; }
+/* Primary buttons keep white text (beats the .text-white remap above) */
+.btn-primary.text-white{ color:#fff; }
+
+/* Print / Save as PDF: drop the nav, flatten to black on white */
+@media print{
+  @page{ margin:1.5cm; }
+  nav{ display:none !important; }
+  :root{ --paper:#fff; --paper-2:#fff; --ink:#000; --ink-70:#000; --muted:#333; --green:#000; --green-d:#000; }
+  *{ box-shadow:none !important; }
+  .btn-primary{ background:none !important; border:1px solid var(--hair); }
+  .btn-primary.text-white{ color:#000; }
+  .max-w-4xl{ max-width:none !important; padding-top:0 !important; padding-bottom:0 !important; }
+  .exp-item, .pub-entry, .award-item{ border-color:#999 !important; }
+  .cv-section{ border-color:#ccc !important; margin-top:1.5rem; padding-top:1.5rem; }
+  .exp-item, .pub-entry, .award-item, li{ break-inside:avoid; }
+  .section-label, h3{ break-after:avoid; }
+  a{ text-decoration:none !important; }
+  footer{ border:0 !important; padding:1rem 0 0 !important; }
+}

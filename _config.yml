@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) settings. Only the pages, assets and site files are
+# published; repo docs and tooling stay off the live site.
+exclude:
+  - AGENTS.md
+  - README.md
+  - scripts
+  - i18n
